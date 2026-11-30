@@ -2,232 +2,303 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Products</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | Mekong Pack Solutions</title>
+    <meta name="description" content="Explore food packaging for takeaway meals, snacks, burgers and drinks from Mekong Pack Solutions, Phnom Penh.">
     <link rel="stylesheet" href="products.css">
-    <link rel="icon" href="/images/icon title.jpg">
-    <script src="script.js"></script>
-     <link rel="stylesheet" href="animation.css">
+    <link rel="icon" href="images/icon title.jpg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="animation.css">
+    <link rel="stylesheet" href="reveal.css">
+    <script src="script.js" defer></script>
+    <script src="reveal.js" defer></script>
 </head>
 <body>
-
     <!--Header Section-->
     <header>
         <p><span>Mekong Pack</span>SOLUTIONS</p>
-        <nav>
+
+        <!-- Hamburger button: only visible on tablet and mobile -->
+        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav id="site-menu" aria-label="Main menu">
             <a href="index.html">Home</a>
             <a href="about.html">About</a>
-            <a href="products.html">Products</a>
+            <a href="products.html" aria-current="page">Products</a>
         </nav>
         <div class="btn-header"><a href="contact.html">Contact/Partnership</a></div>
     </header>
 
-<section class="card-hero">
+    <main>
+    <section class="card-hero">
 
-    <div class="container-products">
-        <h2>Ready to explore the products</h2>
-        <p>
-            Explore our packaging categories, including paper, plastic, food, protective and custom packaging.<br>
-            Contact the business to ask about a product or discuss your requirements.
-        </p>
-    </div>
-
-    <div class="toolbar">
-        <div class="search-box" role="search">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" name="Search" placeholder="Search here" aria-label="Search products" enterkeyhint="search" autocomplete="off">
-            <i class="fa-solid fa-sliders"></i>
+        <div class="container-products">
+            <h2>Ready to explore the products</h2>
+            <p>
+                Explore our packaging categories, including paper, plastic, food, protective and custom packaging.<br>
+                Contact the business to ask about a product or discuss your requirements.
+            </p>
         </div>
 
-        <div class="sort">
-            <label for="sort">Sort by :</label>
-            <div class="sort-select">
-                <select id="sort" name="sort">
-                    <option value="popular">Popular</option>
-                    <option value="meals">Takaway Meals</option>
-                    <option value="snacks">Packaging Snacks</option>
-                    <option value="drink">Packaging Drink</option>
-                    <option value="burger">Packaging Burger</option>
-                </select>
-                <i class="fa-solid fa-chevron-down"></i>
-            </div>
-        </div>
-    </div>
+        <div class="toolbar">
+            <form class="search-box" id="search-form" role="search" autocomplete="off">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search" id="q" name="Search" placeholder="Search here" aria-label="Search products" enterkeyhint="search">
+                <button type="button" class="search-clear" id="clear" aria-label="Clear search" hidden><i class="fa-solid fa-xmark"></i></button>
+            </form>
 
-    <div class="card-grid">
-
-       <div class="main-card">
-            <img src="/images/Milky (Student Work).jpeg" alt="Product 4">
-            <div class="tittle">
-                <h4>Food</h4>
-                <h1>Snacks</h1>
-                <p>Packaging Snacks</p>
-                <h3><a href="">Explore <i class="fa-solid fa-arrow-right"></i></a></h3>
+            <div class="sort">
+                <label for="sort">Sort by :</label>
+                <div class="sort-select">
+                    <select id="sort" name="sort">
+                        <option value="popular">Popular</option>
+                        <option value="meals">Takaway Meals</option>
+                        <option value="snacks">Packaging Snacks</option>
+                        <option value="drink">Packaging Drink</option>
+                        <option value="burger">Packaging Burger</option>
+                        <option value="coffee">Packaging Coffee Cup</option>
+                    </select>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
             </div>
         </div>
 
-       <div class="main-card">
-            <img src="/images/Milky (Student Work).jpeg" alt="Product 4">
-            <div class="tittle">
-                <h4>Food</h4>
-                <h1>Snacks</h1>
-                <p>Packaging Snacks</p>
-                <h3><a href="">Explore <i class="fa-solid fa-arrow-right"></i></a></h3>
-            </div>
+        <div class="filter-chips" role="group" aria-label="Filter by category">
+            <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">All <span class="chip-count">20</span></button>
+            <button type="button" class="chip" data-filter="snacks" aria-pressed="false">Snacks <span class="chip-count">4</span></button>
+            <button type="button" class="chip" data-filter="meals" aria-pressed="false">Meals <span class="chip-count">4</span></button>
+            <button type="button" class="chip" data-filter="burger" aria-pressed="false">Burgers <span class="chip-count">4</span></button>
+            <button type="button" class="chip" data-filter="drink" aria-pressed="false">Drinks <span class="chip-count">4</span></button>
+            <button type="button" class="chip" data-filter="coffee" aria-pressed="false">Coffee <span class="chip-count">4</span></button>
         </div>
 
-        <div class="main-card">
-            <img src="/images/Milky (Student Work).jpeg" alt="Product 4">
-            <div class="tittle">
-                <h4>Food</h4>
-                <h1>Snacks</h1>
-                <p>Packaging Snacks</p>
-                <h3><a href="">Explore <i class="fa-solid fa-arrow-right"></i></a></h3>
-            </div>
-        </div>
+        <p class="status" id="status" role="status" aria-live="polite">Showing all 20 products</p>
 
-        <div class="main-card">
-            <img src="/images/Milky (Student Work).jpeg" alt="Product 4">
-            <div class="tittle">
-                <h4>Food</h4>
-                <h1>Snacks</h1>
-                <p>Packaging Snacks</p>
-                <h3><a href="">Explore <i class="fa-solid fa-arrow-right"></i></a></h3>
-            </div>
-        </div>
-        <div class="main-card">
-            <img src="/images/meals.jpeg" alt="Product 8">
-            <div class="tittle">
-                <h4>Food</h4>
-                <h1>Takeaway Meals</h1>
-                <p>Packaging Meals</p>
-                <h3><a href="">Explore <i class="fa-solid fa-arrow-right"></i></a></h3>
-            </div>
-        </div>
+        <div class="card-grid" id="grid">
 
-         <div class="main-card">
-            <img src="/images/meals.jpeg" alt="Product 8">
-            <div class="tittle">
-                <h4>Food</h4>
-                <h1>Takeaway Meals</h1>
-                <p>Packaging Meals</p>
-                <h3><a href="">Explore <i class="fa-solid fa-arrow-right"></i></a></h3>
-            </div>
-        </div>
+        <article class="main-card" data-cat="snacks" data-keywords="snacks snack box window food">
+          <div class="card-img"><img src="images/Milky%20(Student%20Work).jpeg" alt="Snack box with a clear window" loading="lazy"></div>
+          <div class="tittle">
+            <h4>Food</h4>
+            <h1>Snacks</h1>
+            <p>Packaging Snacks</p>
+            <h3><a href="contact.html?product=Snacks">Explore <i class="fa-solid fa-arrow-right"></i></a></h3>
+          </div>
+        </article>
 
-         <div class="main-card">
-            <img src="/images/meals.jpeg" alt="Product 8">
-            <div class="tittle">
-                <h4>Food</h4>
-                <h1>Takeaway Meals</h1>
-                <p>Packaging Meals</p>
-                <h3><a href="">Explore <i class="fa-solid fa-arrow-right"></i></a></h3>
-            </div>
-        </div>
+        <article class="main-card" data-cat="snacks" data-keywords="snacks snack box window food">
+          <div class="card-img"><img src="images/Milky%20(Student%20Work).jpeg" alt="Snack box with a clear window" loading="lazy"></div>
+          <div class="tittle">
+            <h4>Food</h4>
+            <h1>Snacks</h1>
+            <p>Packaging Snacks</p>
+            <h3><a href="contact.html?product=Snacks">Explore <i class="fa-solid fa-arrow-right"></i></a></h3>
+          </div>
+        </article>
 
-         <div class="main-card">
-            <img src="/images/meals.jpeg" alt="Product 8">
-            <div class="tittle">
-                <h4>Food</h4>
-                <h1>Takeaway Meals</h1>
-                <p>Packaging Meals</p>
-                <h3><a href="">Explore <i class="fa-solid fa-arrow-right"></i></a></h3>
-            </div>
-        </div>
+        <article class="main-card" data-cat="snacks" data-keywords="snacks snack box window food">
+          <div class="card-img"><img src="images/Milky%20(Student%20Work).jpeg" alt="Snack box with a clear window" loading="lazy"></div>
+          <div class="tittle">
+            <h4>Food</h4>
+            <h1>Snacks</h1>
+            <p>Packaging Snacks</p>
+            <h3><a href="contact.html?product=Snacks">Explore <i class="fa-solid fa-arrow-right"></i></a></h3>
+          </div>
+        </article>
 
-        <div class="main-card">
-            <img src="/images/Burger.jpg" alt="Product 9">
-            <div class="tittle">
-                <h4>Food</h4>
-                <h1>Burger traffle</h1>
-                <p>Packaging Burger</p>
-                <h3><a href="">Explore <i class="fa-solid fa-arrow-right"></i></a></h3>
-            </div>
-        </div>
+        <article class="main-card" data-cat="snacks" data-keywords="snacks snack box window food">
+          <div class="card-img"><img src="images/Milky%20(Student%20Work).jpeg" alt="Snack box with a clear window" loading="lazy"></div>
+          <div class="tittle">
+            <h4>Food</h4>
+            <h1>Snacks</h1>
+            <p>Packaging Snacks</p>
+            <h3><a href="contact.html?product=Snacks">Explore <i class="fa-solid fa-arrow-right"></i></a></h3>
+          </div>
+        </article>
 
-        <div class="main-card">
-            <img src="/images/Burger.jpg" alt="Product 10">
-            <div class="tittle">
-                <h4>Food</h4>
-                <h1>Burger traffle</h1>
-                <p>Packaging Burger</p>
-                <h3><a href="">Explore <i class="fa-solid fa-arrow-right"></i></a></h3>
-            </div>
-        </div>
+        <article class="main-card" data-cat="meals" data-keywords="meals meal takeaway lunch food box">
+          <div class="card-img"><img src="images/meals.jpeg" alt="Takeaway meal boxes with carry handles" loading="lazy"></div>
+          <div class="tittle">
+            <h4>Food</h4>
+            <h1>Takeaway Meals</h1>
+            <p>Packaging Meals</p>
+            <h3><a href="contact.html?product=Takeaway%20Meals">Explore <i class="fa-solid fa-arrow-right"></i></a></h3>
+          </div>
+        </article>
 
-        <div class="main-card">
-            <img src="/images/Burger.jpg" alt="Product 11">
-            <div class="tittle">
-                <h4>Food</h4>
-                <h1>Burger traffle</h1>
-                <p>Packaging Burger</p>
-                <h3><a href="">Explore <i class="fa-solid fa-arrow-right"></i></a></h3>
-            </div>
-        </div>
+        <article class="main-card" data-cat="meals" data-keywords="meals meal takeaway lunch food box">
+          <div class="card-img"><img src="images/meals.jpeg" alt="Takeaway meal boxes with carry handles" loading="lazy"></div>
+          <div class="tittle">
+            <h4>Food</h4>
+            <h1>Takeaway Meals</h1>
+            <p>Packaging Meals</p>
+            <h3><a href="contact.html?product=Takeaway%20Meals">Explore <i class="fa-solid fa-arrow-right"></i></a></h3>
+          </div>
+        </article>
 
-        <div class="main-card">
-            <img src="/images/Burger.jpg" alt="Product 12">
-            <div class="tittle">
-                <h4>Food</h4>
-                <h1>Burger traffle</h1>
-                <p>Packaging Burger</p>
-                <h3><a href="">Explore <i class="fa-solid fa-arrow-right"></i></a></h3>
-            </div>
-        </div>
+        <article class="main-card" data-cat="meals" data-keywords="meals meal takeaway lunch food box">
+          <div class="card-img"><img src="images/meals.jpeg" alt="Takeaway meal boxes with carry handles" loading="lazy"></div>
+          <div class="tittle">
+            <h4>Food</h4>
+            <h1>Takeaway Meals</h1>
+            <p>Packaging Meals</p>
+            <h3><a href="contact.html?product=Takeaway%20Meals">Explore <i class="fa-solid fa-arrow-right"></i></a></h3>
+          </div>
+        </article>
 
-        <div class="main-card">
-            <img src="/images/juice.jpeg" alt="Product 12">
-            <div class="tittle">
-                <h4>Food</h4>
-                <h1>Juice Drink</h1>
-                <p>Packaging Drink</p>
-                <h3><a href="">Explore <i class="fa-solid fa-arrow-right"></i></a></h3>
-            </div>
-        </div>
+        <article class="main-card" data-cat="meals" data-keywords="meals meal takeaway lunch food box">
+          <div class="card-img"><img src="images/meals.jpeg" alt="Takeaway meal boxes with carry handles" loading="lazy"></div>
+          <div class="tittle">
+            <h4>Food</h4>
+            <h1>Takeaway Meals</h1>
+            <p>Packaging Meals</p>
+            <h3><a href="contact.html?product=Takeaway%20Meals">Explore <i class="fa-solid fa-arrow-right"></i></a></h3>
+          </div>
+        </article>
 
-        <div class="main-card">
-            <img src="/images/juice.jpeg" alt="Product 12">
-            <div class="tittle">
-                <h4>Food</h4>
-                <h1>Juice Drink</h1>
-                <p>Packaging Drink</p>
-                <h3><a href="">Explore <i class="fa-solid fa-arrow-right"></i></a></h3>
-            </div>
-        </div>
+        <article class="main-card" data-cat="burger" data-keywords="burger hamburger truffle box food">
+          <div class="card-img"><img src="images/Burger.jpg" alt="Kraft paper burger box" loading="lazy"></div>
+          <div class="tittle">
+            <h4>Food</h4>
+            <h1>Burger traffle</h1>
+            <p>Packaging Burger</p>
+            <h3><a href="contact.html?product=Burger%20traffle">Explore <i class="fa-solid fa-arrow-right"></i></a></h3>
+          </div>
+        </article>
 
-        <div class="main-card">
-            <img src="/images/juice.jpeg" alt="Product 12">
-            <div class="tittle">
-                <h4>Food</h4>
-                <h1>Juice Drink</h1>
-                <p>Packaging Drink</p>
-                <h3><a href="">Explore <i class="fa-solid fa-arrow-right"></i></a></h3>
-            </div>
-        </div>
-        <div class="main-card">
-            <img src="/images/juice.jpeg" alt="Product 12">
-            <div class="tittle">
-                <h4>Food</h4>
-                <h1>Juice Drink</h1>
-                <p>Packaging Drink</p>
-                <h3><a href="">Explore <i class="fa-solid fa-arrow-right"></i></a></h3>
-            </div>
-        </div>
+        <article class="main-card" data-cat="burger" data-keywords="burger hamburger truffle box food">
+          <div class="card-img"><img src="images/Burger.jpg" alt="Kraft paper burger box" loading="lazy"></div>
+          <div class="tittle">
+            <h4>Food</h4>
+            <h1>Burger traffle</h1>
+            <p>Packaging Burger</p>
+            <h3><a href="contact.html?product=Burger%20traffle">Explore <i class="fa-solid fa-arrow-right"></i></a></h3>
+          </div>
+        </article>
 
-    </div>
-</section><!--Footer Section-->
+        <article class="main-card" data-cat="burger" data-keywords="burger hamburger truffle box food">
+          <div class="card-img"><img src="images/Burger.jpg" alt="Kraft paper burger box" loading="lazy"></div>
+          <div class="tittle">
+            <h4>Food</h4>
+            <h1>Burger traffle</h1>
+            <p>Packaging Burger</p>
+            <h3><a href="contact.html?product=Burger%20traffle">Explore <i class="fa-solid fa-arrow-right"></i></a></h3>
+          </div>
+        </article>
+
+        <article class="main-card" data-cat="burger" data-keywords="burger hamburger truffle box food">
+          <div class="card-img"><img src="images/Burger.jpg" alt="Kraft paper burger box" loading="lazy"></div>
+          <div class="tittle">
+            <h4>Food</h4>
+            <h1>Burger traffle</h1>
+            <p>Packaging Burger</p>
+            <h3><a href="contact.html?product=Burger%20traffle">Explore <i class="fa-solid fa-arrow-right"></i></a></h3>
+          </div>
+        </article>
+
+        <article class="main-card" data-cat="coffee" data-keywords="coffee cup premium truffle drink hot cold takeaway">
+          <div class="card-img"><img src="images/coffee.jpg" alt="Premium coffee cup packaging" loading="lazy"></div>
+          <div class="tittle">
+            <h4>Food</h4>
+            <h1>Coffee Cup</h1>
+            <p>Packaging Coffee Cup</p>
+            <h3><a href="contact.html?product=Coffee%20Cup">Explore <i class="fa-solid fa-arrow-right"></i></a></h3>
+          </div>
+        </article>
+
+        <article class="main-card" data-cat="coffee" data-keywords="coffee cup premium truffle drink hot cold takeaway">
+          <div class="card-img"><img src="images/coffee.jpg" alt="Premium coffee cup packaging" loading="lazy"></div>
+          <div class="tittle">
+            <h4>Food</h4>
+            <h1>Coffee Cup</h1>
+            <p>Packaging Coffee Cup</p>
+            <h3><a href="contact.html?product=Coffee%20Cup">Explore <i class="fa-solid fa-arrow-right"></i></a></h3>
+          </div>
+        </article>
+
+        <article class="main-card" data-cat="coffee" data-keywords="coffee cup premium truffle drink hot cold takeaway">
+          <div class="card-img"><img src="images/coffee.jpg" alt="Premium coffee cup packaging" loading="lazy"></div>
+          <div class="tittle">
+            <h4>Food</h4>
+            <h1>Coffee Cup</h1>
+            <p>Packaging Coffee Cup</p>
+            <h3><a href="contact.html?product=Coffee%20Cup">Explore <i class="fa-solid fa-arrow-right"></i></a></h3>
+          </div>
+        </article>
+
+        <article class="main-card" data-cat="coffee" data-keywords="coffee cup premium truffle drink hot cold takeaway">
+          <div class="card-img"><img src="images/coffee.jpg" alt="Premium coffee cup packaging" loading="lazy"></div>
+          <div class="tittle">
+            <h4>Food</h4>
+            <h1>Coffee Cup</h1>
+            <p>Packaging Coffee Cup</p>
+            <h3><a href="contact.html?product=Coffee%20Cup">Explore <i class="fa-solid fa-arrow-right"></i></a></h3>
+          </div>
+        </article>
+
+        <article class="main-card" data-cat="drink" data-keywords="drink drinks juice water carton beverage">
+          <div class="card-img"><img src="images/juice.jpeg" alt="Juice and water cartons" loading="lazy"></div>
+          <div class="tittle">
+            <h4>Food</h4>
+            <h1>Juice Drink</h1>
+            <p>Packaging Drink</p>
+            <h3><a href="contact.html?product=Juice%20Drink">Explore <i class="fa-solid fa-arrow-right"></i></a></h3>
+          </div>
+        </article>
+
+        <article class="main-card" data-cat="drink" data-keywords="drink drinks juice water carton beverage">
+          <div class="card-img"><img src="images/juice.jpeg" alt="Juice and water cartons" loading="lazy"></div>
+          <div class="tittle">
+            <h4>Food</h4>
+            <h1>Juice Drink</h1>
+            <p>Packaging Drink</p>
+            <h3><a href="contact.html?product=Juice%20Drink">Explore <i class="fa-solid fa-arrow-right"></i></a></h3>
+          </div>
+        </article>
+
+        <article class="main-card" data-cat="drink" data-keywords="drink drinks juice water carton beverage">
+          <div class="card-img"><img src="images/juice.jpeg" alt="Juice and water cartons" loading="lazy"></div>
+          <div class="tittle">
+            <h4>Food</h4>
+            <h1>Juice Drink</h1>
+            <p>Packaging Drink</p>
+            <h3><a href="contact.html?product=Juice%20Drink">Explore <i class="fa-solid fa-arrow-right"></i></a></h3>
+          </div>
+        </article>
+
+        <article class="main-card" data-cat="drink" data-keywords="drink drinks juice water carton beverage">
+          <div class="card-img"><img src="images/juice.jpeg" alt="Juice and water cartons" loading="lazy"></div>
+          <div class="tittle">
+            <h4>Food</h4>
+            <h1>Juice Drink</h1>
+            <p>Packaging Drink</p>
+            <h3><a href="contact.html?product=Juice%20Drink">Explore <i class="fa-solid fa-arrow-right"></i></a></h3>
+          </div>
+        </article>
+
+            <div class="no-results" id="empty" hidden>
+                <p class="no-results-title">No products found<span id="empty-q"></span></p>
+                <p>Try another word or category, or tell us what you need and we will help.</p>
+                <div class="no-results-actions">
+                    <button type="button" class="chip is-active" id="empty-clear">Clear search</button>
+                    <a class="chip" id="empty-ask" href="contact.html">Ask us about it</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <!--Footer Section-->
     <footer>
          <p><span>Mekong Pack</span>SOLUTIONS</p>
          <div class="left-footer">
             <p>Your trusted partner for quality food packaging solutions.</p>
             <div class="icon-footer">
-                <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook on Mekong Pack Solutions"><img src="/images/fb.jpg" alt="FaceBook"></a>
-                <a href="https://t.me/" target="_blank" rel="noopener noreferrer" aria-label="Telegram on Mekong Pack Solutions"><img src="/images/tg.jpg" alt="Telegram"></a>
-                <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok on Mekong Pack Solutions"><img src="/images/tt.jpg" alt="TikTok"></a>
+                <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook on Mekong Pack Solutions"><img src="images/fb.jpg" alt="Facebook"></a>
+                <a href="https://t.me/" target="_blank" rel="noopener noreferrer" aria-label="Telegram on Mekong Pack Solutions"><img src="images/tg.jpg" alt="Telegram"></a>
+                <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok on Mekong Pack Solutions"><img src="images/Tik.jpg" alt="TikTok"></a>
             </div>
          </div>
 
@@ -244,9 +315,95 @@
             <p>Creative Solutions</p>
             <p>Thoughtful Packaging</p>
          </div>
-
     </footer>
 
+    <!-- Hamburger menu behaviour (same as index) -->
+    <script>
+    (function () {
+        var header = document.querySelector("header");
+        var toggle = header && header.querySelector(".nav-toggle");
+        if (!toggle) return;
+        function setOpen(open) {
+            header.classList.toggle("open", open);
+            toggle.setAttribute("aria-expanded", open ? "true" : "false");
+            toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        }
+        toggle.addEventListener("click", function () { setOpen(!header.classList.contains("open")); });
+        header.querySelectorAll("nav a, .btn-header a").forEach(function (a) {
+            a.addEventListener("click", function () { setOpen(false); });
+        });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
+        document.addEventListener("click", function (e) { if (!header.contains(e.target)) setOpen(false); });
+        window.addEventListener("resize", function () { if (window.innerWidth > 900) setOpen(false); });
+    })();
+    </script>
 
+    <!-- Search + category filter + sort (works with index links like products.html?q=burger) -->
+    <script>
+    (function () {
+        var form = document.getElementById("search-form"), input = document.getElementById("q");
+        var clearBtn = document.getElementById("clear"), sort = document.getElementById("sort");
+        var grid = document.getElementById("grid"), status = document.getElementById("status");
+        var empty = document.getElementById("empty"), emptyQ = document.getElementById("empty-q");
+        var emptyAsk = document.getElementById("empty-ask"), emptyClear = document.getElementById("empty-clear");
+        var cards = [].slice.call(grid.querySelectorAll(".main-card"));
+        var chips = [].slice.call(document.querySelectorAll(".filter-chips .chip"));
+        var LABEL = { all: "All", snacks: "Snacks", meals: "Meals", burger: "Burgers", drink: "Drinks", coffee: "Coffee" };
+        var state = { q: "", cat: "all" };
+
+        cards.forEach(function (c) {
+            c._text = (c.getAttribute("data-keywords") + " " + c.textContent).toLowerCase().replace(/\s+/g, " ");
+        });
+        function matches(c) {
+            return state.q.toLowerCase().split(/\s+/).filter(Boolean).every(function (t) {
+                var s = t.length > 3 ? t.replace(/s$/, "") : t;
+                return c._text.indexOf(t) > -1 || c._text.indexOf(s) > -1;
+            });
+        }
+        function apply() {
+            var shown = 0, counts = { all: 0, snacks: 0, meals: 0, burger: 0, drink: 0, coffee: 0 };
+            cards.forEach(function (c) {
+                var ok = matches(c), cat = c.getAttribute("data-cat");
+                if (ok) { counts.all++; counts[cat]++; }
+                var show = ok && (state.cat === "all" || state.cat === cat);
+                c.classList.toggle("is-hidden", !show);
+                if (show) { shown++; c.classList.add("in-view"); }
+            });
+            chips.forEach(function (ch) {
+                var f = ch.getAttribute("data-filter"), on = f === state.cat;
+                ch.classList.toggle("is-active", on);
+                ch.setAttribute("aria-pressed", on ? "true" : "false");
+                ch.querySelector(".chip-count").textContent = counts[f];
+                ch.classList.toggle("is-empty", counts[f] === 0 && !on);
+            });
+            sort.value = state.cat === "all" ? "popular" : state.cat;
+            clearBtn.hidden = state.q === "";
+            var q = state.q.trim();
+            status.textContent = (q || state.cat !== "all")
+                ? shown + (shown === 1 ? " product found" : " products found") + (q ? " for \u201C" + q + "\u201D" : "") + (state.cat !== "all" ? " in " + LABEL[state.cat] : "")
+                : "Showing all " + shown + " products";
+            empty.hidden = shown !== 0;
+            if (shown === 0) {
+                emptyQ.textContent = q ? " for \u201C" + q + "\u201D" : "";
+                emptyAsk.setAttribute("href", "contact.html?product=" + encodeURIComponent(q || LABEL[state.cat]));
+            }
+        }
+        input.addEventListener("input", function () { state.q = input.value; apply(); });
+        input.addEventListener("keydown", function (e) { if (e.key === "Escape" && input.value) { input.value = ""; state.q = ""; apply(); } });
+        form.addEventListener("submit", function (e) { e.preventDefault(); state.q = input.value; apply(); });
+        clearBtn.addEventListener("click", function () { input.value = ""; state.q = ""; apply(); input.focus(); });
+        chips.forEach(function (ch) { ch.addEventListener("click", function () { state.cat = ch.getAttribute("data-filter"); apply(); }); });
+        sort.addEventListener("change", function () { state.cat = sort.value === "popular" ? "all" : sort.value; apply(); });
+        emptyClear.addEventListener("click", function () { input.value = ""; state.q = ""; state.cat = "all"; apply(); input.focus(); });
+
+        // Arriving from index with ?q=burger or ?cat=drink
+        try {
+            var p = new URLSearchParams(location.search), q0 = p.get("q"), c0 = p.get("cat");
+            if (c0 && LABEL[c0]) state.cat = c0;
+            if (q0) { input.value = q0; state.q = q0; }
+        } catch (err) {}
+        apply();
+    })();
+    </script>
 </body>
 </html>

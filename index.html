@@ -3,18 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home</title>
+    <title>Mekong Pack Solutions – Food Packaging in Phnom Penh</title>
+    <meta name="description" content="Practical food packaging for takeaway meals, drinks, snacks and burgers. Mekong Pack Solutions, Phnom Penh, Cambodia.">
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="/images/icon title.jpg">
+    <link rel="icon" href="images/icon title.jpg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="animation.css">
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
+    <script src="reveal.js"></script>
+    <link rel="stylesheet" href="reveal.css">
 </head>
 <body>
     <!--Header Section-->
     <header>
         <p><span>Mekong Pack</span>SOLUTIONS</p>
-        <nav>
+
+        <!-- Hamburger button: only visible on tablet and mobile -->
+        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav id="site-menu" aria-label="Main menu">
             <a href="index.html">Home</a>
             <a href="about.html">About</a>
             <a href="products.html">Products</a>
@@ -29,99 +38,181 @@
         <section class="hero-section">
             <div class="left-con">
                 <span>FOOD PACKAGING SOLUTIONS</span>
-                <h1>Packaging that makes 
+                <h1>Packaging that makes
                     every meal memorable.
                 </h1>
                 <p> Discover practical and creative packaging solutions for takeaway meals,
-                    drinks, snacks and food products. Find the right packaging for your business 
+                    drinks, snacks and food products. Find the right packaging for your business
                     with Mekong Pack Solutions.
                 </p>
 
                 <div class="btn-hero">
-                    <div class="btn-explore"><a href="products.html">Explore Product</a></div>
+                    <div class="btn-explore"><a href="products.html">Explore Products</a></div>
                     <div class="btn-contact-us"><a href="contact.html">Contact Us</a></div>
                 </div>
             </div>
-            <img src="/images/Hero.png" alt="Hero-Image">
+            <img src="/images/Hero.png" width="1621" height="970" alt="Paper bag, meal boxes, cup and bowl from our Food Packaging set">
         </section>
 
         <!--Product Showcase Section-->
-        <section class="container-show-products">
+        <section class="container-show-products" aria-labelledby="products-title">
 
             <div class="container-products">
-                <span>Food Packaging</span>
+                <h2 id="products-title">Our Food Packaging</h2>
                 <a href="products.html">
-                    <p>Explore 
+                    <p>View all products
                         <i class="fa-solid fa-arrow-right"></i>
                     </p>
                 </a>
-                <p>Discover products made for your style.</p>
-             <input type="text" name="Search" placeholder="Search here" aria-label="Search products" enterkeyhint="search" autocomplete="off">
-            </div>
+                <p>Boxes, cups and bags for takeaway, drinks and snacks. Search by name or pick a category.</p>
 
-            <div class="container-pic-product">
-                <img src="/images/Hero.png" alt="Product Image">
+                <form class="product-search" id="product-search" role="search" action="products.html" method="get" autocomplete="off">
+                    <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+                    <input type="search" id="home-search" name="q" placeholder="Search packaging" aria-label="Search packaging" enterkeyhint="search">
+                    <button type="button" class="search-clear" id="search-clear" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+                    <button type="submit" class="search-go">Search</button>
+                </form>
 
-                <div class="container-title-product">
-                    <h5>Food</h5>
-                    <h3>Food Packaging</h3>
-                    <p>A set of food packaging.</p>
-                    <a href="products.html">
-                        <p>Explore 
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </p>
-                    </a>
-                    <div class="circle-btn" role="link" tabindex="0" data-href="products.html" aria-label="Explore Food Packaging">
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </div>
+                <div class="filter-chips" role="group" aria-label="Filter by category">
+                    <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">All <span class="chip-count">5</span></button>
+                    <button type="button" class="chip" data-filter="burger" aria-pressed="false">Burgers <span class="chip-count">2</span></button>
+                    <button type="button" class="chip" data-filter="meals" aria-pressed="false">Meals <span class="chip-count">1</span></button>
+                    <button type="button" class="chip" data-filter="snacks" aria-pressed="false">Snacks <span class="chip-count">1</span></button>
+                    <button type="button" class="chip" data-filter="drink" aria-pressed="false">Drinks <span class="chip-count">1</span></button>
                 </div>
             </div>
 
-            <div class="box-list">
-                <img src="/images/Traffle.jpg" alt="Picture">
-                <h5>Food</h5>
-                <h3>Traffle Burger</h3>
-                <p>Packaging Burger</p>
-                <a href="products.html?q=burger">
-                    <p>Explore 
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </p>
-                </a>
+            <!-- Trending product of the month (hidden while searching or filtering) -->
+            <article class="container-pic-product" id="trending">
+                <div class="trend-media">
+                    <img src="images/food pack.jpg" width="1621" height="970" loading="lazy" alt="Food Packaging set: paper bag, meal boxes, cup and bowl">
+                    <span class="trend-badge"><i class="fa-solid fa-fire"></i> Trending this month</span>
+                </div>
+
+                <div class="container-title-product">
+                    <h5>Trending Product of the Month</h5>
+                    <h3>Food Packaging Set</h3>
+                    <p>Everything for a takeaway order in one set: paper bag, meal boxes, cup and bowl. A simple way to pack and serve your food.</p>
+                    <ul class="trend-tags">
+                        <li>Food Safe</li>
+                        <li>Eco-Friendly</li>
+                        <li>Easy to Carry</li>
+                    </ul>
+                    <a class="trend-btn" href="products.html">View this product <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </article>
+
+            <div class="picks-head" id="results-head">
+                <div>
+                    <h3 id="results-title">Popular packaging</h3>
+                    <p id="results-status" role="status" aria-live="polite">Showing all 5 products</p>
+                </div>
+                <a class="see-all" id="see-all" href="products.html" hidden>See these on the Products page <i class="fa-solid fa-arrow-right"></i></a>
             </div>
 
-            <div class="box-list">
-                <img src="/images/Traffle.jpg" alt="Picture">
-                <h5>Food</h5>
-                <h3>Traffle Burger</h3>
-                <p>Packaging Burger</p>
-                <a href="products.html?q=burger">
-                    <p>Explore 
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </p>
-                </a>
+            <div class="product-grid" id="product-grid">
+
+                <article class="box-list" data-cat="burger" data-keywords="burger hamburger box kraft paper">
+                    <div class="box-img">
+                        <img src="images/Burger.jpg" width="645" height="360" loading="lazy" alt="Kraft paper burger box with a burger inside">
+                        <span class="box-badge"><i class="fa-solid fa-star"></i> Best Seller</span>
+                    </div>
+                    <div class="box-body">
+                        <h5>Burger Packaging</h5>
+                        <h3>Kraft Burger Box</h3>
+                        <p>A sturdy kraft-paper box that keeps your burger neat from the kitchen to the customer.</p>
+                        <a class="box-link" href="products.html?q=burger">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="box-list" data-cat="burger" data-keywords="burger hamburger truffle premium pack">
+                    <div class="box-img">
+                        <img src="/images/coffee.jpg" width="616" height="462" loading="lazy" alt="Truffle burger">
+                        <span class="box-badge"><i class="fa-solid fa-heart"></i> Customer Favourite</span>
+                    </div>
+                    <div class="box-body">
+                        <h5>Coffe Cup Packaging</h5>
+                        <h3>Coffee Cup</h3>
+                        <p>Packaging made for premium coffee cup, so every order looks as good as it tastes.</p>
+                        <a class="box-link" href="products.html?q=truffle">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="box-list" data-cat="meals" data-keywords="meals meal takeaway take-away lunch food box handle">
+                    <div class="box-img">
+                        <img src="images/meals.jpeg" width="554" height="554" loading="lazy" alt="Takeaway meal boxes with carry handles">
+                    </div>
+                    <div class="box-body">
+                        <h5>Takeaway Meals</h5>
+                        <h3>Takeaway Meal Box</h3>
+                        <p>Boxes with a carry handle for lunches and set meals that are easy to take away.</p>
+                        <a class="box-link" href="products.html?q=meals">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="box-list" data-cat="snacks" data-keywords="snacks snack cereal box window dry food">
+                    <div class="box-img">
+                        <img src="images/Milky%20(Student%20Work).jpeg" width="400" height="300" loading="lazy" alt="Snack box with a clear window showing the food inside">
+                    </div>
+                    <div class="box-body">
+                        <h5>Packaging Snacks</h5>
+                        <h3>Snack Box with Window</h3>
+                        <p>A snack box with a clear window, so customers can see what is inside.</p>
+                        <a class="box-link" href="products.html?q=snacks">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="box-list" data-cat="drink" data-keywords="drink drinks juice water carton bottle beverage">
+                    <div class="box-img">
+                        <img src="images/juice.jpeg" width="630" height="354" loading="lazy" alt="Row of juice and water cartons">
+                    </div>
+                    <div class="box-body">
+                        <h5>Packaging Drink</h5>
+                        <h3>Juice &amp; Drink Carton</h3>
+                        <p>Cartons for juice and water, in designs that stand out on the shelf.</p>
+                        <a class="box-link" href="products.html?q=drink">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <!-- Shown when nothing matches -->
+                <div class="no-results" id="no-results" hidden>
+                    <p class="no-results-title">No products found<span id="no-results-q"></span></p>
+                    <p>Try another word or category, or tell us what you need and we will help.</p>
+                    <div class="no-results-actions">
+                        <button type="button" class="chip is-active" id="no-results-clear">Clear search</button>
+                        <a class="chip" id="no-results-ask" href="contact.html">Ask us about it</a>
+                    </div>
+                </div>
+
             </div>
 
         </section>
 
         <!--Viewer Showcase-->
+        <!-- NOTE: the numbers in this section are sample data. Replace them with real figures. -->
         <section class="container-growing">
             <h3>Our Growing Community</h3>
-            <p>Growing together, every day.</p>
-            <div class="btn-growing" role="link" tabindex="0" data-href="about.html" aria-label="Learn more about us"><i class="fa-solid fa-arrow-right"></i></div>
+            <p>See how many people are discovering Mekong Pack Solutions.</p>
+            <a class="btn-growing" href="about.html">About us <i class="fa-solid fa-arrow-right"></i></a>
 
             <div class="container-total">
                 <h5>Total Visitors</h5>
                 <h3>12,580</h3>
-                <p>People who have visited our website</p>
-                <div class="shapes-container">
-                    <div class="shape1"></div>
-                    <div class="shape2"></div>
-                    <div class="shape3"></div>
-                    <div class="shape4"></div>
-                    <div class="shape5"></div>
-                    <div class="shape6"></div>
-                    <div class="shape7"></div>
-                    <div class="shape8"></div>
+                <p>People who have visited our website so far</p>
+
+                <div class="visits">
+                    <div class="visits-head">
+                        <span>Average visitors per week</span>
+                        <span>Last 6 months</span>
+                    </div>
+                    <div class="visits-chart" role="img" aria-label="Average visitors per week over the last 6 months: June 260, July 340, August 420, September 510, October 600, November 740.">
+                        <div class="visit" style="--v:35"><span class="v">260</span><span class="bar"></span><span class="m">Jun</span></div>
+                        <div class="visit" style="--v:46"><span class="v">340</span><span class="bar"></span><span class="m">Jul</span></div>
+                        <div class="visit" style="--v:57"><span class="v">420</span><span class="bar"></span><span class="m">Aug</span></div>
+                        <div class="visit" style="--v:69"><span class="v">510</span><span class="bar"></span><span class="m">Sep</span></div>
+                        <div class="visit" style="--v:81"><span class="v">600</span><span class="bar"></span><span class="m">Oct</span></div>
+                        <div class="visit" style="--v:100"><span class="v">740</span><span class="bar"></span><span class="m">Nov</span></div>
+                    </div>
                 </div>
             </div>
 
@@ -130,7 +221,7 @@
                     <div class="btn-icon-eyes"></div>
                     <h3>18,420</h3>
                     <h3>Page Views</h3>
-                    <p>Total pages viewed</p>
+                    <p>Pages opened by our visitors</p>
                 </div>
             </div>
 
@@ -139,7 +230,7 @@
                     <div class="btn-icon-photo"></div>
                     <h3>28</h3>
                     <h3>Online Now</h3>
-                    <p>Currently browsing</p>
+                    <p>People browsing right now</p>
                 </div>
             </div>
 
@@ -147,13 +238,10 @@
                 <div class="last-container-left">
                     <div class="btn-icon-box"></div>
                     <h3>Products Listed</h3>
-                    <p>Explore our collection</p>
+                    <p>Items in our catalogue</p>
                     <h2>156</h2>
                 </div>
-                <div class="line-container">
-                    <div class="shape-1"></div>
-                    <div class="shape-2"></div>
-                </div>
+                <a class="last-link" href="products.html">Browse all products <i class="fa-solid fa-arrow-right"></i></a>
             </div>
 
         </section>
@@ -166,9 +254,9 @@
          <div class="left-footer">
             <p>Your trusted partner for quality food packaging solutions.</p>
             <div class="icon-footer">
-                <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook on Mekong Pack Solutions"><img src="/images/fb.jpg" alt="FaceBook"></a>
-                <a href="https://t.me/" target="_blank" rel="noopener noreferrer" aria-label="Telegram on Mekong Pack Solutions"><img src="/images/tg.jpg" alt="Telegram"></a>
-                <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok on Mekong Pack Solutions"><img src="/images/Tik.jpg" alt="TikTok"></a>
+                <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook on Mekong Pack Solutions"><img src="images/fb.jpg" alt="Facebook"></a>
+                <a href="https://t.me/" target="_blank" rel="noopener noreferrer" aria-label="Telegram on Mekong Pack Solutions"><img src="images/tg.jpg" alt="Telegram"></a>
+                <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok on Mekong Pack Solutions"><img src="images/Tik.jpg" alt="TikTok"></a>
             </div>
          </div>
 
@@ -188,5 +276,314 @@
 
     </footer>
 
+    <!-- Hamburger menu behaviour -->
+    <script>
+    (function () {
+        var header = document.querySelector("header");
+        var toggle = header && header.querySelector(".nav-toggle");
+        if (!toggle) return;
+
+        function setOpen(open) {
+            header.classList.toggle("open", open);
+            toggle.setAttribute("aria-expanded", open ? "true" : "false");
+            toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        }
+
+        toggle.addEventListener("click", function () {
+            setOpen(!header.classList.contains("open"));
+        });
+
+        // Close after choosing a link
+        header.querySelectorAll("nav a, .btn-header a").forEach(function (a) {
+            a.addEventListener("click", function () { setOpen(false); });
+        });
+
+        // Close with Escape, or when tapping outside the header
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") setOpen(false);
+        });
+        document.addEventListener("click", function (e) {
+            if (!header.contains(e.target)) setOpen(false);
+        });
+
+        // Reset when the screen grows back to desktop size
+        window.addEventListener("resize", function () {
+            if (window.innerWidth > 900) setOpen(false);
+        });
+    })();
+    </script>
+    <!-- Home page search + category filter -->
+    <script>
+    (function () {
+        var form = document.getElementById("product-search");
+        var input = document.getElementById("home-search");
+        var clearBtn = document.getElementById("search-clear");
+        var grid = document.getElementById("product-grid");
+        if (!form || !input || !grid) return;
+
+        var cards = Array.prototype.slice.call(grid.querySelectorAll(".box-list"));
+        var chips = Array.prototype.slice.call(document.querySelectorAll(".filter-chips .chip"));
+        var trending = document.getElementById("trending");
+        var head = document.getElementById("results-head");
+        var title = document.getElementById("results-title");
+        var status = document.getElementById("results-status");
+        var seeAll = document.getElementById("see-all");
+        var empty = document.getElementById("no-results");
+        var emptyQ = document.getElementById("no-results-q");
+        var emptyAsk = document.getElementById("no-results-ask");
+        var emptyClear = document.getElementById("no-results-clear");
+
+        var LABEL = { all: "All", burger: "Burgers", meals: "Meals", snacks: "Snacks", drink: "Drinks" };
+        var TITLE = { burger: "Burger packaging", meals: "Takeaway meal packaging", snacks: "Snack packaging", drink: "Drink packaging" };
+        var state = { q: "", cat: "all" };
+
+        // Text each card can be found by: its title, description, category and keywords
+        cards.forEach(function (c) {
+            c._text = (c.getAttribute("data-keywords") + " " + c.textContent).toLowerCase().replace(/\s+/g, " ");
+        });
+
+        function matchesQuery(card) {
+            var terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+            return terms.every(function (t) {
+                var single = t.length > 3 ? t.replace(/s$/, "") : t;   // "burgers" finds "burger"
+                return card._text.indexOf(t) > -1 || card._text.indexOf(single) > -1;
+            });
+        }
+
+        function apply() {
+            var filtering = state.q.trim() !== "" || state.cat !== "all";
+            var shown = 0;
+            var counts = { all: 0, burger: 0, meals: 0, snacks: 0, drink: 0 };
+
+            cards.forEach(function (c) {
+                var okQuery = matchesQuery(c);
+                var cat = c.getAttribute("data-cat");
+                if (okQuery) { counts.all++; counts[cat]++; }
+                var show = okQuery && (state.cat === "all" || state.cat === cat);
+                c.classList.toggle("is-hidden", !show);
+                if (show) { shown++; c.classList.add("is-visible"); }
+            });
+
+            chips.forEach(function (chip) {
+                var f = chip.getAttribute("data-filter");
+                var on = f === state.cat;
+                chip.classList.toggle("is-active", on);
+                chip.setAttribute("aria-pressed", on ? "true" : "false");
+                var n = chip.querySelector(".chip-count");
+                if (n) n.textContent = counts[f];
+                chip.classList.toggle("is-empty", counts[f] === 0 && !on);
+            });
+
+            clearBtn.hidden = state.q === "";
+            if (trending) trending.classList.toggle("is-hidden", filtering);
+
+            var q = state.q.trim();
+            if (!filtering) {
+                title.textContent = "Popular packaging";
+                status.textContent = "Showing all " + shown + " products";
+            } else {
+                title.textContent = q
+                    ? "Results for \u201C" + q + "\u201D" + (state.cat !== "all" ? " in " + LABEL[state.cat] : "")
+                    : TITLE[state.cat];
+                status.textContent = shown + (shown === 1 ? " product found" : " products found");
+            }
+
+            // Link to the full Products page with the same search
+            var keyword = q
+                ? q.split(/\s+/).map(function (w) { return w.length > 3 ? w.replace(/s$/, "") : w; }).join(" ")
+                : (state.cat !== "all" ? state.cat : "");
+            seeAll.hidden = !filtering;
+            seeAll.setAttribute("href", "products.html" + (keyword ? "?q=" + encodeURIComponent(keyword) : ""));
+
+            // Nothing found
+            empty.hidden = shown !== 0;
+            if (shown === 0) {
+                emptyQ.textContent = q ? " for \u201C" + q + "\u201D" : "";
+                emptyAsk.setAttribute("href", "contact.html?product=" + encodeURIComponent(q || TITLE[state.cat]));
+            }
+        }
+
+        function setQuery(v) { state.q = v; apply(); }
+
+        input.addEventListener("input", function () { setQuery(input.value); });
+
+        input.addEventListener("keydown", function (e) {
+            if (e.key === "Escape" && input.value) { input.value = ""; setQuery(""); }
+        });
+
+        // Search button / Enter: apply and jump to the results
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            setQuery(input.value);
+            var filtering = state.q.trim() !== "" || state.cat !== "all";
+            if (filtering && head) head.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+
+        clearBtn.addEventListener("click", function () {
+            input.value = "";
+            setQuery("");
+            input.focus();
+        });
+
+        chips.forEach(function (chip) {
+            chip.addEventListener("click", function () {
+                state.cat = chip.getAttribute("data-filter");
+                apply();
+            });
+        });
+
+        emptyClear.addEventListener("click", function () {
+            input.value = "";
+            state.q = "";
+            state.cat = "all";
+            apply();
+            input.focus();
+        });
+
+        // Arriving with ?q=burger or ?cat=drink in the address
+        try {
+            var params = new URLSearchParams(location.search);
+            var q0 = params.get("q"), c0 = params.get("cat");
+            if (c0 && LABEL[c0]) state.cat = c0;
+            if (q0) { input.value = q0; state.q = q0; }
+        } catch (err) { /* ignore */ }
+
+        apply();
+    })();
+    </script>
+    <!-- PASTE THIS WHOLE BLOCK right before the closing body tag in index.html AND about.html (and products/contact).
+     It is self-contained: no other file is needed. -->
+<script>
+/* Mekong Pack: scroll progress bar, current-page nav underline, scroll reveal.
+   Self-contained: it injects its own CSS, so reveal.css is optional.
+   Load it with a script tag (src="reveal.js", with defer) on every page. */
+(function () {
+  if (window.__mekongReveal) return;           // never run twice
+  window.__mekongReveal = true;
+
+  var CSS = `/* ===== Scroll reveal: paste at the END of style.css ===== */
+/* Uses the separate "translate" property, so it never fights the hover transforms on cards/buttons */
+.reveal-on .rv {
+  opacity: 0;
+  translate: 0 32px;
+  transition: opacity .7s ease, translate .7s cubic-bezier(.2, .7, .2, 1);
+  transition-delay: var(--rv-delay, 0ms);
+}
+.reveal-on .rv.in-view {
+  opacity: 1;
+  translate: 0 0;
+}
+/* Slide in from the sides for the hero */
+.reveal-on .hero-section .left-con.rv { translate: -40px 0; }
+.reveal-on .hero-section img.rv { translate: 40px 0; }
+.reveal-on .hero-section .rv.in-view { translate: 0 0; }
+/* Product-card tilt-free zoom-in */
+.reveal-on .box-list.rv { translate: 0 40px; scale: .96; transition: opacity .7s ease, translate .7s cubic-bezier(.2,.7,.2,1), scale .7s ease, box-shadow .25s, transform .25s, border-color .25s; transition-delay: var(--rv-delay, 0ms), var(--rv-delay, 0ms), var(--rv-delay, 0ms), 0ms, 0ms, 0ms; }
+.reveal-on .box-list.rv.in-view { scale: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on .rv, .reveal-on .rv.in-view { opacity: 1; translate: 0 0; scale: 1; transition: none; }
+}
+
+/* ===== Scroll progress bar at the top of the page ===== */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 300;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #A855F7, #7C3AED);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+/* Header gets a soft shadow once you scroll */
+header.scrolled { box-shadow: 0 6px 24px rgba(124, 58, 237, 0.18); }
+
+/* ===== Nav underline stays on the page you are on (index, about, products, contact) ===== */
+header nav a[aria-current="page"] { color: #7C3AED; }
+header nav a[aria-current="page"]::after,
+header nav a:focus-visible::after { width: 100%; }
+@media (max-width: 900px) {
+  header nav a[aria-current="page"] { border-left: 4px solid #7C3AED; padding-left: 12px; }
+}
+
+/* make sure the current-page underline wins over page styles */
+header nav a[aria-current="page"]::after { width: 100% !important; }
+`;
+
+  function norm(p) {
+    return (p || "").replace(/index\.html$/, "").replace(/\.html$/, "").replace(/\/+$/, "").toLowerCase();
+  }
+
+  function init() {
+    var st = document.createElement("style");
+    st.id = "mekong-reveal-css";
+    st.textContent = CSS;
+    document.head.appendChild(st);
+
+    // 1) Progress bar (About already has its own .progress bar)
+    var bar = document.querySelector(".progress"), own = false;
+    if (!bar) {
+      own = true;
+      bar = document.createElement("div");
+      bar.className = "scroll-progress";
+      bar.setAttribute("aria-hidden", "true");
+      document.body.appendChild(bar);
+    }
+    var hdr = document.querySelector("header");
+    function onScroll() {
+      var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+      if (own) bar.style.transform = "scaleX(" + (max > 0 ? Math.min(window.scrollY / max, 1) : 0) + ")";
+      if (hdr) hdr.classList.toggle("scrolled", window.scrollY > 10);
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    onScroll();
+
+    // 2) Underline stays on the page you are on (works for "/", "/index.html", "/about", "/about.html")
+    var here = norm(location.pathname);
+    document.querySelectorAll("header nav a").forEach(function (a) {
+      if (norm(a.pathname) === here) a.setAttribute("aria-current", "page");
+    });
+
+    // 3) Scroll reveal
+    if (!("IntersectionObserver" in window)) return;
+    var sel = [
+      ".hero-section .left-con", ".hero-section > img",
+      ".container-products", "#trending", ".picks-head", ".box-list",
+      ".container-growing > h3", ".container-growing > p", ".btn-growing",
+      ".container-total", ".container-growing-bottom", ".containter-last",
+      ".toolbar", ".filter-chips", ".main-card"
+    ].join(",");
+    var items = document.querySelectorAll(sel);
+    document.documentElement.classList.add("reveal-on");
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in-view"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    var mo = new MutationObserver(function (list) {
+      list.forEach(function (m) {
+        var el = m.target, hidden = el.classList.contains("is-hidden");
+        if (el._was && !hidden) el.classList.add("in-view");
+        el._was = hidden;
+      });
+    });
+    items.forEach(function (el, i) {
+      el.classList.add("rv");
+      el._was = el.classList.contains("is-hidden");
+      if (el.classList.contains("box-list") || el.classList.contains("main-card"))
+        el.style.setProperty("--rv-delay", (i % 4) * 90 + "ms");
+      io.observe(el);
+      mo.observe(el, { attributes: true, attributeFilter: ["class"] });
+    });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
 </body>
 </html>
