@@ -268,5 +268,30 @@ header nav a[aria-current="page"]::after { width: 100% !important; }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();
+(function () {
+  var header = document.querySelector("header");
+  var btn = document.querySelector(".nav-toggle");
+  if (!header || !btn) return;
+
+  function setOpen(open) {
+    header.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", open);
+    btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
+
+  // Capture phase: runs first, so it still works if script.js crashes,
+  // and it stops any other toggle on this button from firing twice.
+  document.addEventListener("click", function (e) {
+    if (e.target.closest(".nav-toggle")) {
+      e.stopPropagation();
+      setOpen(!header.classList.contains("open"));
+    } else if (e.target.closest("#site-menu a, .btn-header a")) {
+      setOpen(false);
+    }
+  }, true);
+
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
+  window.addEventListener("resize", function () { if (window.innerWidth > 900) setOpen(false); });
+})();
 </script>
 </html>
