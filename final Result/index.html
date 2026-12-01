@@ -1,0 +1,1524 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mekong Pack Solutions – Food Packaging in Phnom Penh</title>
+    <link rel="icon" href="images/icon title.jpg" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="site">
+      <header>
+        <p><span>Mekong Pack</span>SOLUTIONS</p>
+
+        <!-- Hamburger button: only visible on tablet and mobile -->
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="site-menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+
+        <nav id="site-menu" aria-label="Main menu">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#products">Products</a>
+        </nav>
+        <div class="btn-header">
+          <a href="#contact">Contact/Partnership</a>
+        </div>
+      </header>
+      <div id="sec-home" class="page-sec" data-sec="home">
+        <span id="home" class="anchor"></span>
+        <main>
+          <!--Hero Section-->
+          <section class="hero-section">
+            <div class="left-con">
+              <span>FOOD PACKAGING SOLUTIONS</span>
+              <h1>Packaging that makes every meal memorable.</h1>
+              <p>
+                Discover practical and creative packaging solutions for takeaway
+                meals, drinks, snacks and food products. Find the right
+                packaging for your business with Mekong Pack Solutions.
+              </p>
+
+              <div class="btn-hero">
+                <div class="btn-explore">
+                  <a href="#products">Explore Products</a>
+                </div>
+                <div class="btn-contact-us">
+                  <a href="#contact">Contact Us</a>
+                </div>
+              </div>
+            </div>
+            <img
+              src="images/Hero.png"
+              width="1621"
+              height="970"
+              alt="Paper bag, meal boxes, cup and bowl from our Food Packaging set"
+            />
+          </section>
+
+          <!--Product Showcase Section-->
+          <section
+            class="container-show-products"
+            aria-labelledby="products-title"
+          >
+            <div class="container-products">
+              <h2 id="products-title">Our Food Packaging</h2>
+              <a href="#products">
+                <p>
+                  View all products
+                  <i class="fa-solid fa-arrow-right"></i>
+                </p>
+              </a>
+              <p>
+                Boxes, cups and bags for takeaway, drinks and snacks. Search by
+                name or pick a category.
+              </p>
+
+              <form
+                class="product-search"
+                id="product-search"
+                role="search"
+                action="product.html"
+                method="get"
+                autocomplete="off"
+              >
+                <svg
+                  class="search-icon"
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="M16.5 16.5L21 21" />
+                </svg>
+                <input
+                  type="search"
+                  id="home-search"
+                  name="q"
+                  placeholder="Search packaging"
+                  aria-label="Search packaging"
+                  enterkeyhint="search"
+                />
+                <button
+                  type="button"
+                  class="search-clear"
+                  id="search-clear"
+                  aria-label="Clear search"
+                  hidden
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="14"
+                    height="14"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 6l12 12M18 6L6 18" />
+                  </svg>
+                </button>
+                <button type="submit" class="search-go">Search</button>
+              </form>
+
+              <div
+                class="filter-chips"
+                role="group"
+                aria-label="Filter by category"
+              >
+                <button
+                  type="button"
+                  class="chip is-active"
+                  data-filter="all"
+                  aria-pressed="true"
+                >
+                  All <span class="chip-count">5</span>
+                </button>
+                <button
+                  type="button"
+                  class="chip"
+                  data-filter="burger"
+                  aria-pressed="false"
+                >
+                  Burgers <span class="chip-count">2</span>
+                </button>
+                <button
+                  type="button"
+                  class="chip"
+                  data-filter="meals"
+                  aria-pressed="false"
+                >
+                  Meals <span class="chip-count">1</span>
+                </button>
+                <button
+                  type="button"
+                  class="chip"
+                  data-filter="snacks"
+                  aria-pressed="false"
+                >
+                  Snacks <span class="chip-count">1</span>
+                </button>
+                <button
+                  type="button"
+                  class="chip"
+                  data-filter="drink"
+                  aria-pressed="false"
+                >
+                  Drinks <span class="chip-count">1</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Trending product of the month (hidden while searching or filtering) -->
+            <article class="container-pic-product" id="trending">
+              <div class="trend-media">
+                <img
+                  src="images/food pack.jpg"
+                  width="1621"
+                  height="970"
+                  loading="lazy"
+                  alt="Food Packaging set: paper bag, meal boxes, cup and bowl"
+                />
+                <span class="trend-badge"
+                  ><i class="fa-solid fa-fire"></i> Trending this month</span
+                >
+              </div>
+
+              <div class="container-title-product">
+                <h5>Trending Product of the Month</h5>
+                <h3>Food Packaging Set</h3>
+                <p>
+                  Everything for a takeaway order in one set: paper bag, meal
+                  boxes, cup and bowl. A simple way to pack and serve your food.
+                </p>
+                <ul class="trend-tags">
+                  <li>Food Safe</li>
+                  <li>Eco-Friendly</li>
+                  <li>Easy to Carry</li>
+                </ul>
+                <a class="trend-btn" href="#products"
+                  >View this product <i class="fa-solid fa-arrow-right"></i
+                ></a>
+              </div>
+            </article>
+
+            <div class="picks-head" id="results-head">
+              <div>
+                <h3 id="results-title">Popular packaging</h3>
+                <p id="results-status" role="status" aria-live="polite">
+                  Showing all 5 products
+                </p>
+              </div>
+              <a class="see-all" id="see-all" href="#products" hidden
+                >See these on the Products page
+                <i class="fa-solid fa-arrow-right"></i
+              ></a>
+            </div>
+
+            <div class="product-grid" id="product-grid">
+              <article
+                class="box-list"
+                data-cat="burger"
+                data-keywords="burger hamburger box kraft paper"
+              >
+                <div class="box-img">
+                  <img
+                    src="images/Burger.jpg"
+                    width="645"
+                    height="360"
+                    loading="lazy"
+                    alt="Kraft paper burger box with a burger inside"
+                  />
+                  <span class="box-badge"
+                    ><i class="fa-solid fa-star"></i> Best Seller</span
+                  >
+                </div>
+                <div class="box-body">
+                  <h5>Burger Packaging</h5>
+                  <h3>Kraft Burger Box</h3>
+                  <p>
+                    A sturdy kraft-paper box that keeps your burger neat from
+                    the kitchen to the customer.
+                  </p>
+                  <a class="box-link" href="product.html?q=burger"
+                    >Explore <i class="fa-solid fa-arrow-right"></i
+                  ></a>
+                </div>
+              </article>
+
+              <article
+                class="box-list"
+                data-cat="burger"
+                data-keywords="burger hamburger truffle premium pack"
+              >
+                <div class="box-img">
+                  <img
+                    src="images/coffee.jpg"
+                    width="616"
+                    height="462"
+                    loading="lazy"
+                    alt="Truffle burger"
+                  />
+                  <span class="box-badge"
+                    ><i class="fa-solid fa-heart"></i> Customer Favourite</span
+                  >
+                </div>
+                <div class="box-body">
+                  <h5>Coffe Cup Packaging</h5>
+                  <h3>Coffee Cup</h3>
+                  <p>
+                    Packaging made for premium coffee cup, so every order looks
+                    as good as it tastes.
+                  </p>
+                  <a class="box-link" href="product.html?q=truffle"
+                    >Explore <i class="fa-solid fa-arrow-right"></i
+                  ></a>
+                </div>
+              </article>
+
+              <article
+                class="box-list"
+                data-cat="meals"
+                data-keywords="meals meal takeaway take-away lunch food box handle"
+              >
+                <div class="box-img">
+                  <img
+                    src="images/meals.jpeg"
+                    width="554"
+                    height="554"
+                    loading="lazy"
+                    alt="Takeaway meal boxes with carry handles"
+                  />
+                </div>
+                <div class="box-body">
+                  <h5>Takeaway Meals</h5>
+                  <h3>Takeaway Meal Box</h3>
+                  <p>
+                    Boxes with a carry handle for lunches and set meals that are
+                    easy to take away.
+                  </p>
+                  <a class="box-link" href="product.html?q=meals"
+                    >Explore <i class="fa-solid fa-arrow-right"></i
+                  ></a>
+                </div>
+              </article>
+
+              <article
+                class="box-list"
+                data-cat="snacks"
+                data-keywords="snacks snack cereal box window dry food"
+              >
+                <div class="box-img">
+                  <img
+                    src="images/Milky%20(Student%20Work).jpeg"
+                    width="400"
+                    height="300"
+                    loading="lazy"
+                    alt="Snack box with a clear window showing the food inside"
+                  />
+                </div>
+                <div class="box-body">
+                  <h5>Packaging Snacks</h5>
+                  <h3>Snack Box with Window</h3>
+                  <p>
+                    A snack box with a clear window, so customers can see what
+                    is inside.
+                  </p>
+                  <a class="box-link" href="product.html?q=snacks"
+                    >Explore <i class="fa-solid fa-arrow-right"></i
+                  ></a>
+                </div>
+              </article>
+
+              <article
+                class="box-list"
+                data-cat="drink"
+                data-keywords="drink drinks juice water carton bottle beverage"
+              >
+                <div class="box-img">
+                  <img
+                    src="images/juice.jpeg"
+                    width="630"
+                    height="354"
+                    loading="lazy"
+                    alt="Row of juice and water cartons"
+                  />
+                </div>
+                <div class="box-body">
+                  <h5>Packaging Drink</h5>
+                  <h3>Juice &amp; Drink Carton</h3>
+                  <p>
+                    Cartons for juice and water, in designs that stand out on
+                    the shelf.
+                  </p>
+                  <a class="box-link" href="product.html?q=drink"
+                    >Explore <i class="fa-solid fa-arrow-right"></i
+                  ></a>
+                </div>
+              </article>
+
+              <!-- Shown when nothing matches -->
+              <div class="no-results" id="no-results" hidden>
+                <p class="no-results-title">
+                  No products found<span id="no-results-q"></span>
+                </p>
+                <p>
+                  Try another word or category, or tell us what you need and we
+                  will help.
+                </p>
+                <div class="no-results-actions">
+                  <button
+                    type="button"
+                    class="chip is-active"
+                    id="no-results-clear"
+                  >
+                    Clear search
+                  </button>
+                  <a class="chip" id="no-results-ask" href="#contact"
+                    >Ask us about it</a
+                  >
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!--Viewer Showcase-->
+          <!-- NOTE: the numbers in this section are sample data. Replace them with real figures. -->
+          <section class="container-growing">
+            <h3>Our Growing Community</h3>
+            <p>See how many people are discovering Mekong Pack Solutions.</p>
+            <a class="btn-growing" href="#about"
+              >About us <i class="fa-solid fa-arrow-right"></i
+            ></a>
+
+            <div class="container-total">
+              <h5>Total Visitors</h5>
+              <h3>12,580</h3>
+              <p>People who have visited our website so far</p>
+
+              <div class="visits">
+                <div class="visits-head">
+                  <span>Average visitors per week</span>
+                  <span>Last 6 months</span>
+                </div>
+                <div
+                  class="visits-chart"
+                  role="img"
+                  aria-label="Average visitors per week over the last 6 months: June 260, July 340, August 420, September 510, October 600, November 740."
+                >
+                  <div class="visit" style="--v: 35">
+                    <span class="v">260</span><span class="bar"></span
+                    ><span class="m">Jun</span>
+                  </div>
+                  <div class="visit" style="--v: 46">
+                    <span class="v">340</span><span class="bar"></span
+                    ><span class="m">Jul</span>
+                  </div>
+                  <div class="visit" style="--v: 57">
+                    <span class="v">420</span><span class="bar"></span
+                    ><span class="m">Aug</span>
+                  </div>
+                  <div class="visit" style="--v: 69">
+                    <span class="v">510</span><span class="bar"></span
+                    ><span class="m">Sep</span>
+                  </div>
+                  <div class="visit" style="--v: 81">
+                    <span class="v">600</span><span class="bar"></span
+                    ><span class="m">Oct</span>
+                  </div>
+                  <div class="visit" style="--v: 100">
+                    <span class="v">740</span><span class="bar"></span
+                    ><span class="m">Nov</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="container-growing-bottom">
+              <div class="box-growing">
+                <div class="btn-icon-eyes"></div>
+                <h3>18,420</h3>
+                <h3>Page Views</h3>
+                <p>Pages opened by our visitors</p>
+              </div>
+            </div>
+
+            <div class="container-growing-bottom">
+              <div class="box-growing">
+                <div class="btn-icon-photo"></div>
+                <h3>28</h3>
+                <h3>Online Now</h3>
+                <p>People browsing right now</p>
+              </div>
+            </div>
+
+            <div class="containter-last">
+              <div class="last-container-left">
+                <div class="btn-icon-box"></div>
+                <h3>Products Listed</h3>
+                <p>Items in our catalogue</p>
+                <h2>156</h2>
+              </div>
+              <a class="last-link" href="#products"
+                >Browse all products <i class="fa-solid fa-arrow-right"></i
+              ></a>
+            </div>
+          </section>
+        </main>
+      </div>
+      <div id="sec-about" class="page-sec" data-sec="about">
+        <span id="about" class="anchor"></span>
+        <main>
+          <!-- Hero -->
+          <section class="hero">
+            <div class="hero-inner">
+              <p class="chip">Welcome to our packaging company</p>
+              <h1>Freshness Packed <em>with Care</em></h1>
+              <p class="lead">
+                Based in Phnom Penh, Mekong Pack Solutions has been operating
+                since 2018. The business continues a family story and aims to
+                make it easier for customers and businesses to explore packaging
+                options.
+              </p>
+              <div class="hero-btns">
+                <a class="btn primary" href="#contact">Contact Us</a>
+                <a class="btn ghost" href="#products">Explore Products</a>
+              </div>
+            </div>
+            <ul class="facts">
+              <li><b data-count="2018">2018</b><span>Operating since</span></li>
+              <li><b>Phnom Penh</b><span>Where we are based</span></li>
+              <li><b>Cambodia</b><span>Where we serve</span></li>
+            </ul>
+          </section>
+
+          <!-- What we offer -->
+          <section class="section">
+            <div class="label"><span>What we offer?</span></div>
+            <h2 class="title">What we can help you?</h2>
+            <div class="cards">
+              <article class="card reveal">
+                <div class="ico">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M12 21c-4.5 0-8-3.4-8-7.7C4 8 8 5 12 3c4 2 8 5 8 10.3C20 17.6 16.5 21 12 21Z"
+                    />
+                    <path d="M12 21V9" />
+                  </svg>
+                </div>
+                <h3>Fresh Produce Packaging</h3>
+                <p>
+                  Protecting and packaging fresh fruits and vegetables to help
+                  maintain their quality and freshness.
+                </p>
+              </article>
+              <article class="card reveal">
+                <div class="ico">
+                  <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="9" r="6" />
+                    <path d="m8.5 14-1.5 7 5-3 5 3-1.5-7" />
+                  </svg>
+                </div>
+                <h3>Quality Packaging</h3>
+                <p>
+                  Providing suitable packaging solutions designed to protect
+                  products during storage and transportation.
+                </p>
+              </article>
+              <article class="card reveal">
+                <div class="ico">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M3 6h11v10H3zM14 9h4l3 3v4h-7" />
+                    <circle cx="7" cy="18" r="2" />
+                    <circle cx="17" cy="18" r="2" />
+                  </svg>
+                </div>
+                <h3>Packing &amp; Delivery</h3>
+                <p>
+                  Preparing packed fruits and vegetables for safe handling and
+                  convenient delivery.
+                </p>
+              </article>
+            </div>
+          </section>
+
+          <!-- Journey -->
+          <section class="section flow">
+            <h2 class="title">From fresh to delivered</h2>
+            <ol class="steps">
+              <li class="reveal">
+                <b>Pack</b
+                ><span
+                  >Fresh fruits and vegetables are packaged with care.</span
+                >
+              </li>
+              <li class="reveal">
+                <b>Protect</b
+                ><span
+                  >Packaging keeps products safe in storage and transport.</span
+                >
+              </li>
+              <li class="reveal">
+                <b>Deliver</b
+                ><span>Ready for safe handling and convenient delivery.</span>
+              </li>
+            </ol>
+          </section>
+
+          <!-- Who we serve -->
+          <section class="section serve">
+            <div class="serve-top">
+              <div class="serve-text">
+                <h2>Who we serve?</h2>
+                <p>
+                  At Mekong Pack Solutions, we serve individuals, shop owners,
+                  restaurants, food businesses and companies across Cambodia.
+                  Whether you need packaging for food products, shopping items,
+                  storage or delivery, we aim to help you explore suitable
+                  packaging options for your needs.
+                </p>
+                <div class="tabs" role="tablist" aria-label="Customer types">
+                  <button role="tab" aria-selected="true" data-t="Individuals">
+                    Individuals
+                  </button>
+                  <button role="tab" aria-selected="false" data-t="Shop owners">
+                    Shop owners
+                  </button>
+                  <button role="tab" aria-selected="false" data-t="Restaurants">
+                    Restaurants
+                  </button>
+                  <button
+                    role="tab"
+                    aria-selected="false"
+                    data-t="Food businesses"
+                  >
+                    Food businesses
+                  </button>
+                  <button role="tab" aria-selected="false" data-t="Companies">
+                    Companies
+                  </button>
+                </div>
+                <p class="tab-out" aria-live="polite">
+                  Packaging for <strong>individuals</strong>: food products,
+                  shopping items, storage or delivery.
+                </p>
+              </div>
+              <div class="serve-image">
+                <img src="images/ggg.png" alt="Food packaging" />
+              </div>
+            </div>
+
+            <div class="banner">
+              <div>
+                <h2>Looking for Quality Packaging?</h2>
+                <p>
+                  We provide reliable packaging solutions to keep fruits and
+                  vegetables protected, fresh, and ready for delivery.
+                </p>
+              </div>
+              <a href="#products" class="btn light">Explore Products</a>
+            </div>
+          </section>
+        </main>
+      </div>
+      <div id="sec-product" class="page-sec" data-sec="products">
+        <span id="products" class="anchor"></span>
+        <main>
+          <section class="card-hero">
+            <div class="container-products">
+              <h2>Ready to explore the products</h2>
+              <p>
+                Explore our packaging categories, including paper, plastic,
+                food, protective and custom packaging.<br />
+                Contact the business to ask about a product or discuss your
+                requirements.
+              </p>
+            </div>
+
+            <div class="toolbar">
+              <form
+                class="search-box"
+                id="search-form"
+                role="search"
+                autocomplete="off"
+              >
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input
+                  type="search"
+                  id="q"
+                  name="Search"
+                  placeholder="Search here"
+                  aria-label="Search products"
+                  enterkeyhint="search"
+                />
+                <button
+                  type="button"
+                  class="search-clear"
+                  id="clear"
+                  aria-label="Clear search"
+                  hidden
+                >
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </form>
+
+              <div class="sort">
+                <label for="sort">Sort by :</label>
+                <div class="sort-select">
+                  <select id="sort" name="sort">
+                    <option value="popular">Popular</option>
+                    <option value="meals">Takaway Meals</option>
+                    <option value="snacks">Packaging Snacks</option>
+                    <option value="drink">Packaging Drink</option>
+                    <option value="burger">Packaging Burger</option>
+                    <option value="coffee">Packaging Coffee Cup</option>
+                  </select>
+                  <i class="fa-solid fa-chevron-down"></i>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="filter-chips"
+              role="group"
+              aria-label="Filter by category"
+            >
+              <button
+                type="button"
+                class="chip is-active"
+                data-filter="all"
+                aria-pressed="true"
+              >
+                All <span class="chip-count">20</span>
+              </button>
+              <button
+                type="button"
+                class="chip"
+                data-filter="snacks"
+                aria-pressed="false"
+              >
+                Snacks <span class="chip-count">4</span>
+              </button>
+              <button
+                type="button"
+                class="chip"
+                data-filter="meals"
+                aria-pressed="false"
+              >
+                Meals <span class="chip-count">4</span>
+              </button>
+              <button
+                type="button"
+                class="chip"
+                data-filter="burger"
+                aria-pressed="false"
+              >
+                Burgers <span class="chip-count">4</span>
+              </button>
+              <button
+                type="button"
+                class="chip"
+                data-filter="drink"
+                aria-pressed="false"
+              >
+                Drinks <span class="chip-count">4</span>
+              </button>
+              <button
+                type="button"
+                class="chip"
+                data-filter="coffee"
+                aria-pressed="false"
+              >
+                Coffee <span class="chip-count">4</span>
+              </button>
+            </div>
+
+            <p class="status" id="status" role="status" aria-live="polite">
+              Showing all 20 products
+            </p>
+
+            <div class="card-grid" id="grid">
+              <article
+                class="main-card"
+                data-cat="snacks"
+                data-keywords="snacks snack box window food"
+              >
+                <div class="card-img">
+                  <img
+                    src="images/Milky%20(Student%20Work).jpeg"
+                    alt="Snack box with a clear window"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="tittle">
+                  <h4>Food</h4>
+                  <h1>Snacks</h1>
+                  <p>Packaging Snacks</p>
+                  <h3>
+                    <a href="contact.html?product=Snacks"
+                      >Explore <i class="fa-solid fa-arrow-right"></i
+                    ></a>
+                  </h3>
+                </div>
+              </article>
+
+              <article
+                class="main-card"
+                data-cat="snacks"
+                data-keywords="snacks snack box window food"
+              >
+                <div class="card-img">
+                  <img
+                    src="images/Milky%20(Student%20Work).jpeg"
+                    alt="Snack box with a clear window"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="tittle">
+                  <h4>Food</h4>
+                  <h1>Snacks</h1>
+                  <p>Packaging Snacks</p>
+                  <h3>
+                    <a href="contact.html?product=Snacks"
+                      >Explore <i class="fa-solid fa-arrow-right"></i
+                    ></a>
+                  </h3>
+                </div>
+              </article>
+
+              <article
+                class="main-card"
+                data-cat="snacks"
+                data-keywords="snacks snack box window food"
+              >
+                <div class="card-img">
+                  <img
+                    src="images/Milky%20(Student%20Work).jpeg"
+                    alt="Snack box with a clear window"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="tittle">
+                  <h4>Food</h4>
+                  <h1>Snacks</h1>
+                  <p>Packaging Snacks</p>
+                  <h3>
+                    <a href="contact.html?product=Snacks"
+                      >Explore <i class="fa-solid fa-arrow-right"></i
+                    ></a>
+                  </h3>
+                </div>
+              </article>
+
+              <article
+                class="main-card"
+                data-cat="snacks"
+                data-keywords="snacks snack box window food"
+              >
+                <div class="card-img">
+                  <img
+                    src="images/Milky%20(Student%20Work).jpeg"
+                    alt="Snack box with a clear window"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="tittle">
+                  <h4>Food</h4>
+                  <h1>Snacks</h1>
+                  <p>Packaging Snacks</p>
+                  <h3>
+                    <a href="contact.html?product=Snacks"
+                      >Explore <i class="fa-solid fa-arrow-right"></i
+                    ></a>
+                  </h3>
+                </div>
+              </article>
+
+              <article
+                class="main-card"
+                data-cat="meals"
+                data-keywords="meals meal takeaway lunch food box"
+              >
+                <div class="card-img">
+                  <img
+                    src="images/meals.jpeg"
+                    alt="Takeaway meal boxes with carry handles"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="tittle">
+                  <h4>Food</h4>
+                  <h1>Takeaway Meals</h1>
+                  <p>Packaging Meals</p>
+                  <h3>
+                    <a href="contact.html?product=Takeaway%20Meals"
+                      >Explore <i class="fa-solid fa-arrow-right"></i
+                    ></a>
+                  </h3>
+                </div>
+              </article>
+
+              <article
+                class="main-card"
+                data-cat="meals"
+                data-keywords="meals meal takeaway lunch food box"
+              >
+                <div class="card-img">
+                  <img
+                    src="images/meals.jpeg"
+                    alt="Takeaway meal boxes with carry handles"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="tittle">
+                  <h4>Food</h4>
+                  <h1>Takeaway Meals</h1>
+                  <p>Packaging Meals</p>
+                  <h3>
+                    <a href="contact.html?product=Takeaway%20Meals"
+                      >Explore <i class="fa-solid fa-arrow-right"></i
+                    ></a>
+                  </h3>
+                </div>
+              </article>
+
+              <article
+                class="main-card"
+                data-cat="meals"
+                data-keywords="meals meal takeaway lunch food box"
+              >
+                <div class="card-img">
+                  <img
+                    src="images/meals.jpeg"
+                    alt="Takeaway meal boxes with carry handles"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="tittle">
+                  <h4>Food</h4>
+                  <h1>Takeaway Meals</h1>
+                  <p>Packaging Meals</p>
+                  <h3>
+                    <a href="contact.html?product=Takeaway%20Meals"
+                      >Explore <i class="fa-solid fa-arrow-right"></i
+                    ></a>
+                  </h3>
+                </div>
+              </article>
+
+              <article
+                class="main-card"
+                data-cat="meals"
+                data-keywords="meals meal takeaway lunch food box"
+              >
+                <div class="card-img">
+                  <img
+                    src="images/meals.jpeg"
+                    alt="Takeaway meal boxes with carry handles"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="tittle">
+                  <h4>Food</h4>
+                  <h1>Takeaway Meals</h1>
+                  <p>Packaging Meals</p>
+                  <h3>
+                    <a href="contact.html?product=Takeaway%20Meals"
+                      >Explore <i class="fa-solid fa-arrow-right"></i
+                    ></a>
+                  </h3>
+                </div>
+              </article>
+
+              <article
+                class="main-card"
+                data-cat="burger"
+                data-keywords="burger hamburger truffle box food"
+              >
+                <div class="card-img">
+                  <img
+                    src="images/Burger.jpg"
+                    alt="Kraft paper burger box"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="tittle">
+                  <h4>Food</h4>
+                  <h1>Burger traffle</h1>
+                  <p>Packaging Burger</p>
+                  <h3>
+                    <a href="contact.html?product=Burger%20traffle"
+                      >Explore <i class="fa-solid fa-arrow-right"></i
+                    ></a>
+                  </h3>
+                </div>
+              </article>
+
+              <article
+                class="main-card"
+                data-cat="burger"
+                data-keywords="burger hamburger truffle box food"
+              >
+                <div class="card-img">
+                  <img
+                    src="images/Burger.jpg"
+                    alt="Kraft paper burger box"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="tittle">
+                  <h4>Food</h4>
+                  <h1>Burger traffle</h1>
+                  <p>Packaging Burger</p>
+                  <h3>
+                    <a href="contact.html?product=Burger%20traffle"
+                      >Explore <i class="fa-solid fa-arrow-right"></i
+                    ></a>
+                  </h3>
+                </div>
+              </article>
+
+              <article
+                class="main-card"
+                data-cat="burger"
+                data-keywords="burger hamburger truffle box food"
+              >
+                <div class="card-img">
+                  <img
+                    src="images/Burger.jpg"
+                    alt="Kraft paper burger box"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="tittle">
+                  <h4>Food</h4>
+                  <h1>Burger traffle</h1>
+                  <p>Packaging Burger</p>
+                  <h3>
+                    <a href="contact.html?product=Burger%20traffle"
+                      >Explore <i class="fa-solid fa-arrow-right"></i
+                    ></a>
+                  </h3>
+                </div>
+              </article>
+
+              <article
+                class="main-card"
+                data-cat="burger"
+                data-keywords="burger hamburger truffle box food"
+              >
+                <div class="card-img">
+                  <img
+                    src="images/Burger.jpg"
+                    alt="Kraft paper burger box"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="tittle">
+                  <h4>Food</h4>
+                  <h1>Burger traffle</h1>
+                  <p>Packaging Burger</p>
+                  <h3>
+                    <a href="contact.html?product=Burger%20traffle"
+                      >Explore <i class="fa-solid fa-arrow-right"></i
+                    ></a>
+                  </h3>
+                </div>
+              </article>
+
+              <article
+                class="main-card"
+                data-cat="coffee"
+                data-keywords="coffee cup premium truffle drink hot cold takeaway"
+              >
+                <div class="card-img">
+                  <img
+                    src="images/coffee.jpg"
+                    alt="Premium coffee cup packaging"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="tittle">
+                  <h4>Food</h4>
+                  <h1>Coffee Cup</h1>
+                  <p>Packaging Coffee Cup</p>
+                  <h3>
+                    <a href="contact.html?product=Coffee%20Cup"
+                      >Explore <i class="fa-solid fa-arrow-right"></i
+                    ></a>
+                  </h3>
+                </div>
+              </article>
+
+              <article
+                class="main-card"
+                data-cat="coffee"
+                data-keywords="coffee cup premium truffle drink hot cold takeaway"
+              >
+                <div class="card-img">
+                  <img
+                    src="images/coffee.jpg"
+                    alt="Premium coffee cup packaging"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="tittle">
+                  <h4>Food</h4>
+                  <h1>Coffee Cup</h1>
+                  <p>Packaging Coffee Cup</p>
+                  <h3>
+                    <a href="contact.html?product=Coffee%20Cup"
+                      >Explore <i class="fa-solid fa-arrow-right"></i
+                    ></a>
+                  </h3>
+                </div>
+              </article>
+
+              <article
+                class="main-card"
+                data-cat="coffee"
+                data-keywords="coffee cup premium truffle drink hot cold takeaway"
+              >
+                <div class="card-img">
+                  <img
+                    src="images/coffee.jpg"
+                    alt="Premium coffee cup packaging"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="tittle">
+                  <h4>Food</h4>
+                  <h1>Coffee Cup</h1>
+                  <p>Packaging Coffee Cup</p>
+                  <h3>
+                    <a href="contact.html?product=Coffee%20Cup"
+                      >Explore <i class="fa-solid fa-arrow-right"></i
+                    ></a>
+                  </h3>
+                </div>
+              </article>
+
+              <article
+                class="main-card"
+                data-cat="coffee"
+                data-keywords="coffee cup premium truffle drink hot cold takeaway"
+              >
+                <div class="card-img">
+                  <img
+                    src="images/coffee.jpg"
+                    alt="Premium coffee cup packaging"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="tittle">
+                  <h4>Food</h4>
+                  <h1>Coffee Cup</h1>
+                  <p>Packaging Coffee Cup</p>
+                  <h3>
+                    <a href="contact.html?product=Coffee%20Cup"
+                      >Explore <i class="fa-solid fa-arrow-right"></i
+                    ></a>
+                  </h3>
+                </div>
+              </article>
+
+              <article
+                class="main-card"
+                data-cat="drink"
+                data-keywords="drink drinks juice water carton beverage"
+              >
+                <div class="card-img">
+                  <img
+                    src="images/juice.jpeg"
+                    alt="Juice and water cartons"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="tittle">
+                  <h4>Food</h4>
+                  <h1>Juice Drink</h1>
+                  <p>Packaging Drink</p>
+                  <h3>
+                    <a href="contact.html?product=Juice%20Drink"
+                      >Explore <i class="fa-solid fa-arrow-right"></i
+                    ></a>
+                  </h3>
+                </div>
+              </article>
+
+              <article
+                class="main-card"
+                data-cat="drink"
+                data-keywords="drink drinks juice water carton beverage"
+              >
+                <div class="card-img">
+                  <img
+                    src="images/juice.jpeg"
+                    alt="Juice and water cartons"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="tittle">
+                  <h4>Food</h4>
+                  <h1>Juice Drink</h1>
+                  <p>Packaging Drink</p>
+                  <h3>
+                    <a href="contact.html?product=Juice%20Drink"
+                      >Explore <i class="fa-solid fa-arrow-right"></i
+                    ></a>
+                  </h3>
+                </div>
+              </article>
+
+              <article
+                class="main-card"
+                data-cat="drink"
+                data-keywords="drink drinks juice water carton beverage"
+              >
+                <div class="card-img">
+                  <img
+                    src="images/juice.jpeg"
+                    alt="Juice and water cartons"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="tittle">
+                  <h4>Food</h4>
+                  <h1>Juice Drink</h1>
+                  <p>Packaging Drink</p>
+                  <h3>
+                    <a href="contact.html?product=Juice%20Drink"
+                      >Explore <i class="fa-solid fa-arrow-right"></i
+                    ></a>
+                  </h3>
+                </div>
+              </article>
+
+              <article
+                class="main-card"
+                data-cat="drink"
+                data-keywords="drink drinks juice water carton beverage"
+              >
+                <div class="card-img">
+                  <img
+                    src="images/juice.jpeg"
+                    alt="Juice and water cartons"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="tittle">
+                  <h4>Food</h4>
+                  <h1>Juice Drink</h1>
+                  <p>Packaging Drink</p>
+                  <h3>
+                    <a href="contact.html?product=Juice%20Drink"
+                      >Explore <i class="fa-solid fa-arrow-right"></i
+                    ></a>
+                  </h3>
+                </div>
+              </article>
+
+              <div class="no-results" id="empty" hidden>
+                <p class="no-results-title">
+                  No products found<span id="empty-q"></span>
+                </p>
+                <p>
+                  Try another word or category, or tell us what you need and we
+                  will help.
+                </p>
+                <div class="no-results-actions">
+                  <button type="button" class="chip is-active" id="empty-clear">
+                    Clear search
+                  </button>
+                  <a class="chip" id="empty-ask" href="#contact"
+                    >Ask us about it</a
+                  >
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+      <div id="sec-contact" class="page-sec" data-sec="contact">
+        <span id="contact" class="anchor"></span>
+        <main>
+          <section class="hero">
+            <small>CONTACT / PARTNERSHIP</small>
+            <h2>Let's find the right staring point.</h2>
+            <p>
+              Reach out to our team. We'll elp you choose the best packaging
+              solution for your business.
+            </p>
+          </section>
+
+          <section class="contact-section">
+            <div class="contact-container">
+              <div class="contact-form" id="enquiry">
+                <h2>Send an enquiry</h2>
+
+                <p class="description">
+                  Fields marked “required” must be completed.
+                </p>
+
+                <form id="enquiry-form">
+                  <div class="enquiry-type">
+                    <h3 id="type-label">Enquiry type (required)</h3>
+                    <div
+                      class="type-row"
+                      role="radiogroup"
+                      aria-labelledby="type-label"
+                    >
+                      <label class="type-chip"
+                        ><input
+                          type="radio"
+                          name="type"
+                          value="Product enquiry"
+                          checked
+                        /><span>Product enquiry</span></label
+                      >
+                      <label class="type-chip"
+                        ><input
+                          type="radio"
+                          name="type"
+                          value="Partnership"
+                        /><span>Partnership</span></label
+                      >
+                      <label class="type-chip"
+                        ><input
+                          type="radio"
+                          name="type"
+                          value="General question"
+                        /><span>General question</span></label
+                      >
+                    </div>
+                    <div class="btn-hero">
+                      <div class="btn-explore">
+                        <a href="#products">Explore Product</a>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label for="name">Full name (required)</label>
+                      <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        autocomplete="name"
+                        placeholder="Enter your full name"
+                        required
+                      />
+                      <small>How should we address you?</small>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="email">Email (required)</label>
+                      <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        autocomplete="email"
+                        placeholder="Enter your email"
+                        required
+                      />
+                      <small>Use an address we can reply to.</small>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="company">Company / organization</label>
+                      <input
+                        type="text"
+                        id="company"
+                        name="company"
+                        autocomplete="organization"
+                        placeholder="Enter company name"
+                      />
+                      <small>Optional for retail enquiries.</small>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="phone">Phone number</label>
+                      <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        autocomplete="tel"
+                        placeholder="Enter phone number"
+                      />
+                      <small>Optional; include country code.</small>
+                    </div>
+                  </div>
+
+                  <div class="form-group message-group">
+                    <label for="message">Message (required)</label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      maxlength="600"
+                      placeholder="Tell us what you need to pack, dimensions, quantity and intended use."
+                      required
+                    ></textarea>
+                    <div class="msg-foot">
+                      <small>
+                        Do not include payment details or other sensitive
+                        information.
+                      </small>
+                      <small class="counter" id="counter" aria-live="polite"
+                        >0 / 600</small
+                      >
+                    </div>
+                  </div>
+
+                  <p class="privacy-text">
+                    For this classroom template, do not enter real personal
+                    information. Before launch, agree how enquiry data will be
+                    handled and add the approved privacy information.
+                  </p>
+
+                  <button type="submit" class="submit-btn">Send enquiry</button>
+
+                  <p class="note">
+                    Design example only • No live submission is connected.
+                  </p>
+                </form>
+
+                <div
+                  class="success"
+                  id="success"
+                  hidden
+                  role="status"
+                  tabindex="-1"
+                >
+                  <div class="success-icon">
+                    <i class="fa-solid fa-check"></i>
+                  </div>
+                  <h3 id="success-title">Enquiry ready</h3>
+                  <p id="success-text"></p>
+                  <p class="note">
+                    Design example only • No live submission is connected, so
+                    nothing was sent.
+                  </p>
+                  <button type="button" class="submit-btn" id="again">
+                    Write another enquiry
+                  </button>
+                </div>
+              </div>
+
+              <aside class="contact-info">
+                <h2>Based in Phnom Penh</h2>
+
+                <p class="company">
+                  Mekong Pack Solutions<br />
+                  Phnom Penh, Cambodia
+                </p>
+
+                <h3>Contact details to add</h3>
+
+                <p>
+                  [Verified business email]<br />
+                  [Verified phone number]<br />
+                  [Verified street address]<br />
+                  [Confirmed opening hours]
+                </p>
+
+                <h3>Help us understand your needs</h3>
+
+                <ul>
+                  <li>Packaging category</li>
+                  <li>Item dimensions and weight</li>
+                  <li>Approximate quantity</li>
+                  <li>Intended use or packing method</li>
+                </ul>
+
+                <p class="map-note">
+                  No map is shown until a verified location is supplied.
+                </p>
+              </aside>
+            </div>
+          </section>
+          <section class="partnership-section">
+            <div class="partnership-container">
+              <h2>Interested in working together?</h2>
+
+              <p>
+                Suppliers and partners: Introduce your organization, the
+                packaging you supply or the collaboration you propose. Select
+                "Partnership" in your enquiry and include the information needed
+                to start a useful conversation.
+              </p>
+              <a
+                class="partner-btn"
+                href="contact.html?type=partnership#enquiry"
+                id="partner-btn"
+                >Start a partnership enquiry
+                <i class="fa-solid fa-arrow-right"></i
+              ></a>
+            </div>
+          </section>
+        </main>
+      </div>
+      <footer>
+        <p><span>Mekong Pack</span>SOLUTIONS</p>
+        <div class="left-footer">
+          <p>Your trusted partner for quality food packaging solutions.</p>
+          <div class="icon-footer">
+            <a
+              href="https://www.facebook.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook on Mekong Pack Solutions"
+              ><img src="images/fb.jpg" alt="Facebook"
+            /></a>
+            <a
+              href="https://t.me/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Telegram on Mekong Pack Solutions"
+              ><img src="images/tg.jpg" alt="Telegram"
+            /></a>
+            <a
+              href="https://www.tiktok.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="TikTok on Mekong Pack Solutions"
+              ><img src="images/Tik.jpg" alt="TikTok"
+            /></a>
+          </div>
+        </div>
+
+        <div class="middle-footer">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#products">Products</a>
+          <a href="#contact">Contact/Partnership</a>
+        </div>
+
+        <div class="right-footer">
+          <span>WHY CHOOSE US</span>
+          <p>Reliable Quality</p>
+          <p>Creative Solutions</p>
+          <p>Thoughtful Packaging</p>
+        </div>
+      </footer>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
