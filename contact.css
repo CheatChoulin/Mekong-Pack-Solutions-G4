@@ -52,6 +52,13 @@ header nav a[aria-current="page"]::after,header nav a:focus-visible::after{width
 
 header .btn-header a[aria-current]{color:#fff}
 
+/* Contact/Partnership button: white underline grows in when you are on the contact page.
+   Needs in contact.html: <a href="contact.html" aria-current="page"><span>Contact/Partnership</span></a> */
+.btn-header a[aria-current="page"] span{position:relative;display:inline-block}
+.btn-header a[aria-current="page"] span::after{content:"";position:absolute;left:0;bottom:-6px;width:100%;height:2px;background:#fff;transform:scaleX(0);transform-origin:left;animation:btn-underline .4s .15s ease forwards}
+@keyframes btn-underline{to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.btn-header a[aria-current="page"] span::after{animation:none;transform:scaleX(1)}}
+
 /* ---------- Hero ---------- */
 .hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#F5F3FF,#DDD6FE);padding:clamp(36px,6vw,72px) var(--side-padding)}
 .hero::after{content:"";position:absolute;right:-70px;top:-70px;width:260px;height:260px;border-radius:50%;background:#A855F7;opacity:.22;filter:blur(50px)}
