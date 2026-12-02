@@ -1583,10 +1583,13 @@ img{
   --bg: #fff;
   --surface: #fff;
   --border: #e5e7eb;
-  --pad: clamp(16px, 8vw, 120px);
+  --pad: clamp(16px, 8.4vw, 120px);
   --h: "Nunito", sans-serif;
   --b: "Inter", sans-serif;
 }
+@media (min-width: 1441px){:scope{
+    --pad: calc((100vw - 1200px) / 2);
+  }}
 *{
   margin: 0;
   padding: 0;
@@ -1699,7 +1702,9 @@ a{
     ),
     url("images/image_no_logo (1).png") center/cover,
     radial-gradient(circle at 80% 20%, var(--pale-1), var(--pale-2));
-  overflow: hidden;
+  /* clip the blurred blobs on the top/left/right but let the stats bar hang below the hero */
+  overflow: visible;
+  clip-path: inset(0 0 -400px 0);
 }
 .hero::before,
 .hero::after{
@@ -2012,11 +2017,13 @@ h1 em{
 }
 .serve-image{
   position: relative;
+  /* reserve room for the offset frame so it stays inside the page column */
+  padding: 0 14px 14px 0;
 }
 .serve-image::before{
   content: "";
   position: absolute;
-  inset: 14px -14px -14px 14px;
+  inset: 14px 0 0 14px;
   border-radius: 24px;
   background: linear-gradient(135deg, var(--secondary), var(--primary));
   opacity: 0.25;
@@ -2232,6 +2239,13 @@ h1 em{
     opacity: 1;
     transform: none;
   }}
+
+/* on phones the stats stack to 3 rows; leave room for the half that hangs below the hero */
+@media (max-width: 640px){
+  .hero + .section{
+    padding-top: 200px;
+  }
+}
 }
 @scope (#sec-product){
 :scope{
@@ -3918,3 +3932,5 @@ header nav a:focus-visible::after {
 @media (prefers-reduced-motion: reduce) {
   #site > header { animation: none; transition: none; }
 }
+/* the page ends with a full-width band, so the footer sits flush against it */
+#site > footer { margin-top: 0; }
