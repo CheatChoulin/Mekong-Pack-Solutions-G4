@@ -2456,46 +2456,6 @@ img{
 .search-clear:hover{
   background: #ddd6fe;
 }
-.sort{
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-family: "Nunito", sans-serif;
-  font-size: 16px;
-  font-weight: 700;
-  color: #7c3aed;
-}
-.sort-select{
-  position: relative;
-  border: 1px solid #ddd6fe;
-  border-radius: 999px;
-  background: #fff;
-}
-.sort-select select{
-  appearance: none;
-  -webkit-appearance: none;
-  border: 0;
-  outline: 0;
-  background: transparent;
-  font:
-    700 16px "Nunito",
-    sans-serif;
-  color: #7c3aed;
-  padding: 11px 42px 11px 18px;
-  cursor: pointer;
-}
-.sort-select:focus-within{
-  border-color: #7c3aed;
-}
-.sort-select i{
-  position: absolute;
-  right: 16px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 12px;
-  color: #1f2937;
-  pointer-events: none;
-}
 .filter-chips{
   display: flex;
   flex-wrap: wrap;
@@ -2691,12 +2651,6 @@ img{
     align-items: stretch;
   }.search-box{
     flex: none;
-    width: 100%;
-  }.sort{
-    justify-content: space-between;
-  }.sort-select{
-    flex: 1;
-  }.sort-select select{
     width: 100%;
   }}
 .left-footer{

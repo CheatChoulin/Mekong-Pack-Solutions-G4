@@ -861,7 +861,7 @@ header > p:focus-visible, footer > p:focus-visible { outline:2px solid #7C3AED; 
     grid.querySelectorAll(".box-list"),
   );
   var chips = Array.prototype.slice.call(
-    document.querySelectorAll(".filter-chips .chip"),
+    document.querySelectorAll("#sec-home .filter-chips .chip"),
   );
   var trending = document.getElementById("trending");
   var head = document.getElementById("results-head");
@@ -1048,12 +1048,12 @@ header > p:focus-visible, footer > p:focus-visible { outline:2px solid #7C3AED; 
 
 (function () {
   var form = document.getElementById("search-form"), input = document.getElementById("q");
-  var clearBtn = document.getElementById("clear"), sort = document.getElementById("sort");
+  var clearBtn = document.getElementById("clear");
   var grid = document.getElementById("grid"), status = document.getElementById("status");
   var empty = document.getElementById("empty"), emptyQ = document.getElementById("empty-q");
   var emptyAsk = document.getElementById("empty-ask"), emptyClear = document.getElementById("empty-clear");
   var cards = [].slice.call(grid.querySelectorAll(".main-card"));
-  var chips = [].slice.call(document.querySelectorAll(".filter-chips .chip"));
+  var chips = [].slice.call(document.querySelectorAll("#sec-product .filter-chips .chip"));
   var LABEL = { all: "All", snacks: "Snacks", meals: "Meals", burger: "Burgers", drink: "Drinks", coffee: "Coffee" };
   var state = { q: "", cat: "all" };
 
@@ -1082,7 +1082,6 @@ header > p:focus-visible, footer > p:focus-visible { outline:2px solid #7C3AED; 
       ch.querySelector(".chip-count").textContent = counts[f];
       ch.classList.toggle("is-empty", counts[f] === 0 && !on);
     });
-    sort.value = state.cat === "all" ? "popular" : state.cat;
     clearBtn.hidden = state.q === "";
     var q = state.q.trim();
     status.textContent = (q || state.cat !== "all")
@@ -1099,7 +1098,6 @@ header > p:focus-visible, footer > p:focus-visible { outline:2px solid #7C3AED; 
   form.addEventListener("submit", function (e) { e.preventDefault(); state.q = input.value; apply(); });
   clearBtn.addEventListener("click", function () { input.value = ""; state.q = ""; apply(); input.focus(); });
   chips.forEach(function (ch) { ch.addEventListener("click", function () { state.cat = ch.getAttribute("data-filter"); apply(); }); });
-  sort.addEventListener("change", function () { state.cat = sort.value === "popular" ? "all" : sort.value; apply(); });
   emptyClear.addEventListener("click", function () { input.value = ""; state.q = ""; state.cat = "all"; apply(); input.focus(); });
 
   // Arriving from index with ?q=burger or ?cat=drink
@@ -1146,6 +1144,38 @@ header > p:focus-visible, footer > p:focus-visible { outline:2px solid #7C3AED; 
   document.getElementById("again").addEventListener("click", function () {
     form.reset(); count(); box.hidden = true; form.hidden = false;
     document.getElementById("name").focus();
+  });
+})();
+
+/* ---- "Who we serve?" tabs: click to switch, stays on the page ---- */
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll('.tabs [role="tab"]'));
+  var out = document.querySelector(".tab-out");
+  if (!tabs.length || !out) return;
+  var TEXT = {
+    "Individuals": "<strong>individuals</strong>: food products, shopping items, storage or delivery.",
+    "Shop owners": "<strong>shop owners</strong>: bags, boxes and wrapping for everyday shop sales.",
+    "Restaurants": "<strong>restaurants</strong>: takeaway meal boxes, cups and bowls for dine-out orders.",
+    "Food businesses": "<strong>food businesses</strong>: protective packaging for products in storage and delivery.",
+    "Companies": "<strong>companies</strong>: gifts, supplies and larger orders."
+  };
+  function select(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.setAttribute("tabindex", on ? "0" : "-1");
+    });
+    out.innerHTML = "Packaging for " + (TEXT[tab.getAttribute("data-t")] || "");
+  }
+  tabs.forEach(function (tab) {
+    tab.setAttribute("type", "button");
+    tab.addEventListener("click", function () { select(tab); });
+    tab.addEventListener("keydown", function (e) {
+      var i = tabs.indexOf(tab), n = null;
+      if (e.key === "ArrowRight") n = tabs[(i + 1) % tabs.length];
+      if (e.key === "ArrowLeft") n = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (n) { e.preventDefault(); n.focus(); select(n); }
+    });
   });
 })();
 
